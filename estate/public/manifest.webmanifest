@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "ESTATE",
+  "short_name": "ESTATE",
+  "description": "A property trading board game with offline play, bots and private rooms.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#352526",
+  "theme_color": "#463232",
+  "icons": [
+    {"src": "./icons/estate-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/estate-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/estate-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
