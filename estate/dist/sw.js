@@ -1,5 +1,5 @@
-const CACHE = "estate-shell-efe1b5aab13ea927";
-const shell = ["./","manifest.webmanifest","assets/index-Caq2usAZ.js","assets/index-Dpt04U9J.css","icons/apple-touch-icon.png","icons/estate-192.png","icons/estate-512.png","icons/estate-maskable-512.png"];
+const CACHE = "estate-shell-0ae071486793d24d";
+const shell = ["./","manifest.webmanifest","assets/index-D9aRVTF9.js","assets/index-Dpt04U9J.css","icons/apple-touch-icon.png","icons/estate-192.png","icons/estate-512.png","icons/estate-maskable-512.png"];
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'estate-' + encodeURIComponent(scope.pathname) + '-';
 const cacheName = cachePrefix + CACHE;

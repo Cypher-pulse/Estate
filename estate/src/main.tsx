@@ -89,6 +89,14 @@ function GameScreen({room,send,leave,clockOffset}:{room:RoomSeat|null;send:(acti
  const timer=clock?<TurnTimer deadline={clock.deadline} offset={clockOffset} pausedAt={pausedAt} decision={decision}/>:null
  const rollTimer=decision?null:timer
  const waiting=!canAct&&['ready','offer','market','trade','jail','surprise','debt'].includes(s.phase)
+
+ const rollButton = s.phase === 'ready' && canAct ? (
+  <button className="action" onClick={() => send('roll')}>
+    {s.bonusRolls ? 'Roll again' : 'Roll die'}
+    <span aria-hidden="true"> →</span>
+  </button>
+) : null
+
  const profiles=(start:number)=><div className="players">{s.players.slice(start,start+2).map(q=>{
   const profit=playerProfit(s,q.id)
   const rank=s.phase==='gameOver'?standings(s).indexOf(q.id):s.finished.indexOf(q.id)
@@ -150,7 +158,7 @@ function GameScreen({room,send,leave,clockOffset}:{room:RoomSeat|null;send:(acti
  <div aria-live="polite"><small className="eyebrow"><i style={{background:p.color}}/>{p.name}{offer?' · '+tile.group:''}</small><h1>{title}</h1>
  {offer?<><p>Price <b>${tile.price}</b> · Rent <b>{rentLabel(p.position)}</b></p>{p.cash<tile.price?<p>Insufficient cash</p>:s.reward>0&&<p>{arrival}</p>}</>:<p>{s.phase==='landed'?(s.receipt||arrival)+(s.receipt&&s.reward?' · +$200 at START':''):s.phase==='ready'?(s.bonusRolls?'You earned another roll.':'Roll to move around the board.'):'Moving clockwise'}</p>}{s.turnNotice&&s.turnNotice!==s.receipt&&<p role="status">{s.turnNotice}</p>}</div>
  {offer?<div className="offer-actions"><button className="action" disabled={p.cash<tile.price} onClick={()=>send('buy')}>Buy ${tile.price}</button><button className="secondary" onClick={()=>send('pass')}>Pass</button></div>:
- s.phase==='ready'?<button className="action" onClick={()=>send('roll')}>{s.bonusRolls?'Roll again':'Roll die'} <span aria-hidden="true">→</span></button>:
+s.phase === 'ready' ? <div className="roll-desktop">{rollButton}</div> :
  <small className="round">{s.phase==='landed'?((p.jailTurns===0&&(s.die===6||s.bonusRolls>0))?'BONUS ROLL COMING UP':'TURN COMPLETE'):''}</small>}
  </>}
  </section></section>

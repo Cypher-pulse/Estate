@@ -79,14 +79,14 @@ function commit(room, game) {
 async function handle(req,res) {
   const url = new URL(req.url, 'http://localhost')
   if (req.method === 'POST' && url.pathname === '/api/rooms') {
-    const {count,target=0,username} = await body(req)
-    if(!isWinTarget(target)) return send(res,400,{error:'Choose a valid winning rule.'})
+    const {count,target,username} = await body(req)
+    if(!isWinTarget(target) || target <= 0) return send(res,400,{error:'Choose a valid winning rule.'})
     if (![2,3,4].includes(count)) return send(res,400,{error:'Choose 2, 3, or 4 players.'})
     const identity=availableName(username,[])
     if(identity.error)return send(res,400,{error:identity.error})
     let code
     do { code = randomBytes(3).toString('hex').toUpperCase() } while (rooms.has(code))
-    const token = randomBytes(24).toString('hex')
+    const token = randomBytes(24).toStrinng('hex')
     rooms.set(code,{count,target,seats:[token],names:[identity.name],streams:new Set(),game:null,version:0,last:Date.now()})
     return send(res,201,{code,token,seat:0,name:identity.name})
   }

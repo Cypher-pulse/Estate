@@ -20,7 +20,7 @@ export function Menu({start,connect}:{start:(count:SeatCount,bots:boolean,target
   const seats = Number(params.get('count'))
   const [count,setCount] = useState<SeatCount|null>(seats===2||seats===3||seats===4?seats:null)
   const preset=params.has('target')?Number(params.get('target')):null
-  const [target,setTarget]=useState<WinTarget|null>(isWinTarget(preset)?preset:null)
+  const [target,setTarget]=useState<WinTarget|null>(isWinTarget(preset) && preset >0 ?preset:null)
   const [multiplayer,setMultiplayer] = useState(Boolean(invitation)||params.has('multiplayer'))
   const [username,setUsername] = useState('')
   const [address,setAddress] = useState('')
@@ -93,8 +93,7 @@ export function Menu({start,connect}:{start:(count:SeatCount,bots:boolean,target
         {error&&<p role="alert">{error}</p>}
         <button className="menu-back" onClick={()=>{setMultiplayer(false);setError('')}}>Back</button>
       </>:count&&target===null ? <>
-        <button className="menu-option" onClick={()=>setTarget(0)}><strong>Last Player Standing</strong><span>The last solvent player wins</span></button>
-        {profitTargets.map(profit=><button key={profit} className="menu-option" onClick={()=>setTarget(profit)}>
+          {profitTargets.map(profit=><button key={profit} className="menu-option" onClick={()=>setTarget(profit)}>
           <strong>${profit.toLocaleString('en-US')} Profit Race</strong><span>Ranked by when you reach the target</span>
         </button>)}
         {custom?<form className="room-form" onSubmit={event=>{
