@@ -86,7 +86,7 @@ async function handle(req,res) {
     if(identity.error)return send(res,400,{error:identity.error})
     let code
     do { code = randomBytes(3).toString('hex').toUpperCase() } while (rooms.has(code))
-    const token = randomBytes(24).toStrinng('hex')
+    const token = randomBytes(24).toString('hex')
     rooms.set(code,{count,target,seats:[token],names:[identity.name],streams:new Set(),game:null,version:0,last:Date.now()})
     return send(res,201,{code,token,seat:0,name:identity.name})
   }
